@@ -1,0 +1,357 @@
+{
+  "success": [
+    {
+      "symbol": "TCS",
+      "status": "success",
+      "company": "Tata Consultancy Services Limited",
+      "price": 3035.39990234375,
+      "error": null
+    },
+    {
+      "symbol": "INFY",
+      "status": "success",
+      "company": "Infosys Limited",
+      "price": 1494.5999755859375,
+      "error": null
+    },
+    {
+      "symbol": "WIPRO",
+      "status": "success",
+      "company": "Wipro Limited",
+      "price": 244.58999633789062,
+      "error": null
+    },
+    {
+      "symbol": "HCLTECH",
+      "status": "success",
+      "company": "HCL Technologies Limited",
+      "price": 1442.300048828125,
+      "error": null
+    },
+    {
+      "symbol": "TECHM",
+      "status": "success",
+      "company": "Tech Mahindra Limited",
+      "price": 1452.4000244140625,
+      "error": null
+    },
+    {
+      "symbol": "HDFCBANK",
+      "status": "success",
+      "company": "HDFC Bank Limited",
+      "price": 951.0499877929688,
+      "error": null
+    },
+    {
+      "symbol": "ICICIBANK",
+      "status": "success",
+      "company": "ICICI Bank Limited",
+      "price": 1382.699951171875,
+      "error": null
+    },
+    {
+      "symbol": "SBIN",
+      "status": "success",
+      "company": "State Bank of India",
+      "price": 866.2000122070312,
+      "error": null
+    },
+    {
+      "symbol": "AXISBANK",
+      "status": "success",
+      "company": "Axis Bank Limited",
+      "price": 1158.9000244140625,
+      "error": null
+    },
+    {
+      "symbol": "KOTAKBANK",
+      "status": "success",
+      "company": "Kotak Mahindra Bank Limited",
+      "price": 2031.300048828125,
+      "error": null
+    },
+    {
+      "symbol": "INDUSINDBK",
+      "status": "success",
+      "company": "IndusInd Bank Limited",
+      "price": 740.75,
+      "error": null
+    },
+    {
+      "symbol": "BAJFINANCE",
+      "status": "success",
+      "company": "Bajaj Finance Limited",
+      "price": 1029.75,
+      "error": null
+    },
+    {
+      "symbol": "BAJAJFINSV",
+      "status": "success",
+      "company": "Bajaj Finserv Ltd.",
+      "price": 2069.199951171875,
+      "error": null
+    },
+    {
+      "symbol": "HDFCLIFE",
+      "status": "success",
+      "company": "HDFC Life Insurance Company Limited",
+      "price": 770.25,
+      "error": null
+    },
+    {
+      "symbol": "SBILIFE",
+      "status": "success",
+      "company": "SBI Life Insurance Company Limited",
+      "price": 1817.0999755859375,
+      "error": null
+    },
+    {
+      "symbol": "RELIANCE",
+      "status": "success",
+      "company": "Reliance Industries Limited",
+      "price": 1383.0,
+      "error": null
+    },
+    {
+      "symbol": "ONGC",
+      "status": "success",
+      "company": "Oil and Natural Gas Corporation Limited",
+      "price": 238.52000427246094,
+      "error": null
+    },
+    {
+      "symbol": "BPCL",
+      "status": "success",
+      "company": "Bharat Petroleum Corporation Limited",
+      "price": 330.3500061035156,
+      "error": null
+    },
+    {
+      "symbol": "IOC",
+      "status": "success",
+      "company": "Indian Oil Corporation Limited",
+      "price": 146.77000427246094,
+      "error": null
+    },
+    {
+      "symbol": "HINDUNILVR",
+      "status": "success",
+      "company": "Hindustan Unilever Limited",
+      "price": 2549.5,
+      "error": null
+    },
+    {
+      "symbol": "ITC",
+      "status": "success",
+      "company": "ITC Limited",
+      "price": 401.0,
+      "error": null
+    },
+    {
+      "symbol": "NESTLEIND",
+      "status": "success",
+      "company": "Nestl\u00e9 India Limited",
+      "price": 1178.5999755859375,
+      "error": null
+    },
+    {
+      "symbol": "BRITANNIA",
+      "status": "success",
+      "company": "Britannia Industries Limited",
+      "price": 5970.5,
+      "error": null
+    },
+    {
+      "symbol": "TATAMOTORS",
+      "status": "success",
+      "company": "Tata Motors Limited",
+      "price": 682.9500122070312,
+      "error": null
+    },
+    {
+      "symbol": "MARUTI",
+      "status": "success",
+      "company": "Maruti Suzuki India Limited",
+      "price": 16249.0,
+      "error": null
+    },
+    {
+      "symbol": "BAJAJ-AUTO",
+      "status": "success",
+      "company": "Bajaj Auto Limited",
+      "price": 8839.0,
+      "error": null
+    },
+    {
+      "symbol": "EICHERMOT",
+      "status": "success",
+      "company": "Eicher Motors Limited",
+      "price": 7011.5,
+      "error": null
+    },
+    {
+      "symbol": "SUNPHARMA",
+      "status": "success",
+      "company": "Sun Pharmaceutical Industries Limited",
+      "price": 1627.0999755859375,
+      "error": null
+    },
+    {
+      "symbol": "DRREDDY",
+      "status": "success",
+      "company": "Dr. Reddy's Laboratories Limited",
+      "price": 1298.0999755859375,
+      "error": null
+    },
+    {
+      "symbol": "CIPLA",
+      "status": "success",
+      "company": "Cipla Limited",
+      "price": 1538.0,
+      "error": null
+    },
+    {
+      "symbol": "DIVISLAB",
+      "status": "success",
+      "company": "Divi's Laboratories Limited",
+      "price": 5984.0,
+      "error": null
+    },
+    {
+      "symbol": "LT",
+      "status": "success",
+      "company": "Larsen & Toubro Limited",
+      "price": 3673.800048828125,
+      "error": null
+    },
+    {
+      "symbol": "ULTRACEMCO",
+      "status": "success",
+      "company": "UltraTech Cement Limited",
+      "price": 12214.0,
+      "error": null
+    },
+    {
+      "symbol": "GRASIM",
+      "status": "success",
+      "company": "Grasim Industries Limited",
+      "price": 2807.39990234375,
+      "error": null
+    },
+    {
+      "symbol": "POWERGRID",
+      "status": "success",
+      "company": "Power Grid Corporation of India Limited",
+      "price": 293.29998779296875,
+      "error": null
+    },
+    {
+      "symbol": "NTPC",
+      "status": "success",
+      "company": "NTPC Limited",
+      "price": 347.6000061035156,
+      "error": null
+    },
+    {
+      "symbol": "TATASTEEL",
+      "status": "success",
+      "company": "Tata Steel Limited",
+      "price": 172.66000366210938,
+      "error": null
+    },
+    {
+      "symbol": "HINDALCO",
+      "status": "success",
+      "company": "Hindalco Industries Limited",
+      "price": 741.0499877929688,
+      "error": null
+    },
+    {
+      "symbol": "JSWSTEEL",
+      "status": "success",
+      "company": "JSW Steel Limited",
+      "price": 1149.0999755859375,
+      "error": null
+    },
+    {
+      "symbol": "COALINDIA",
+      "status": "success",
+      "company": "Coal India Limited",
+      "price": 392.8500061035156,
+      "error": null
+    },
+    {
+      "symbol": "BHARTIARTL",
+      "status": "success",
+      "company": "Bharti Airtel Limited",
+      "price": 1931.0999755859375,
+      "error": null
+    },
+    {
+      "symbol": "ASIANPAINT",
+      "status": "success",
+      "company": "Asian Paints Limited",
+      "price": 2457.199951171875,
+      "error": null
+    },
+    {
+      "symbol": "TITAN",
+      "status": "success",
+      "company": "Titan Company Limited",
+      "price": 3418.300048828125,
+      "error": null
+    },
+    {
+      "symbol": "ADANIPORTS",
+      "status": "success",
+      "company": "Adani Ports and Special Economic Zone Limited",
+      "price": 1431.5999755859375,
+      "error": null
+    },
+    {
+      "symbol": "HEROMOTOCO",
+      "status": "success",
+      "company": "Hero MotoCorp Limited",
+      "price": 5277.0,
+      "error": null
+    },
+    {
+      "symbol": "UPL",
+      "status": "success",
+      "company": "UPL Limited",
+      "price": 676.1500244140625,
+      "error": null
+    },
+    {
+      "symbol": "SHREECEM",
+      "status": "success",
+      "company": "Shree Cement Limited",
+      "price": 29650.0,
+      "error": null
+    },
+    {
+      "symbol": "TATACONSUM",
+      "status": "success",
+      "company": "Tata Consumer Products Limited",
+      "price": 1140.0999755859375,
+      "error": null
+    }
+  ],
+  "errors": [
+    {
+      "symbol": "LTI",
+      "status": "error",
+      "company": null,
+      "price": null,
+      "error": "HTTP 500: {\"detail\":\"Analysis failed: \"}"
+    },
+    {
+      "symbol": "M&M",
+      "status": "error",
+      "company": null,
+      "price": null,
+      "error": "HTTP 500: {\"detail\":\"Analysis failed: \"}"
+    }
+  ],
+  "connection_errors": []
+}

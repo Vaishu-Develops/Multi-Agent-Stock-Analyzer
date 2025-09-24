@@ -1,0 +1,54 @@
+{
+  "name": "AI Financial Analyst - Stock Analysis Platform",
+  "short_name": "AI Financial Analyst",
+  "description": "Advanced AI-powered stock analysis with real-time market insights and investment recommendations",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0891b2",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "lang": "en-US",
+  "categories": ["finance", "business", "productivity"],
+  "icons": [
+    {
+      "src": "/icon-192x192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512x512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+
+  "shortcuts": [
+    {
+      "name": "Analyze AAPL",
+      "short_name": "AAPL Analysis",
+      "description": "Quick analysis of Apple Inc. stock",
+      "url": "/analyze/AAPL",
+      "icons": [
+        {
+          "src": "/icon-192x192.svg",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Analyze MSFT",
+      "short_name": "MSFT Analysis",
+      "description": "Quick analysis of Microsoft stock",
+      "url": "/analyze/MSFT",
+      "icons": [
+        {
+          "src": "/icon-192x192.svg",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}
