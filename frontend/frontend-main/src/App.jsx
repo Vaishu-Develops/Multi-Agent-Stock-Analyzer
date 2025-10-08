@@ -12,6 +12,12 @@ import SEOHead from './components/SEOHead'
 import FAQ from './components/FAQ'
 import PerformanceOptimizer from './components/PerformanceOptimizer'
 import { SkeletonCard, SkeletonMetrics } from './components/SkeletonLoader'
+import CompanyProfile from './components/CompanyProfile'
+import KeyInvestmentPoints from './components/KeyInvestmentPoints'
+import PeerComparison from './components/PeerComparison'
+import TechnicalAnalysis from './components/TechnicalAnalysis'
+import ComprehensiveReport from './components/ComprehensiveReport'
+import StockChart from './components/StockChart'
 import useStore from './store/store'
 
 export default function App() {
@@ -26,13 +32,16 @@ export default function App() {
     setLoading(true)
     setError(null)
     try {
-      // Point directly to the API server on port 8000
-      const response = await fetch('http://localhost:8000/analyze', {
+      // Use enhanced multi-agent analysis API
+      const response = await fetch('http://localhost:8000/analyze-stock', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ symbol }),
+        body: JSON.stringify({ 
+          symbol,
+          analysis_type: 'comprehensive'
+        }),
       });
 
       if (!response.ok) {
@@ -40,7 +49,28 @@ export default function App() {
       }
 
       const data = await response.json();
-      setStockData(data)
+      
+      // Transform the enhanced API response for existing components
+      const transformedData = {
+        ...data,
+        // Extract key metrics from comprehensive report for backwards compatibility
+        symbol: data.stock_symbol,
+        company: data.stock_symbol, // Will be enhanced with actual company name from analysis
+        latest_price: data.chart_data?.summary?.current_price || 0,
+        price_change: data.chart_data?.summary?.price_change || 0,
+        price_change_percent: data.chart_data?.summary?.price_change_percent || 0,
+        high_52w: data.chart_data?.summary?.high_52w || 0,
+        low_52w: data.chart_data?.summary?.low_52w || 0,
+        market_cap: 'Available in Report',
+        pe_ratio: 'Available in Report',
+        // Enhanced data
+        enhanced_analysis: true,
+        agents_used: data.agents_used || [],
+        analysis_timestamp: data.analysis_timestamp,
+        chart_data: data.chart_data || {}
+      };
+      
+      setStockData(transformedData)
     } catch (err) {
       setError(err.message || 'Failed to fetch stock data')
       console.error('API Error:', err)
@@ -123,8 +153,23 @@ export default function App() {
             className="text-gray-400 mt-2"
             role="banner"
           >
-            Advanced AI-powered stock analysis with real-time market insights and investment recommendations
+            Multi-Agent AI System with Technical Analysis, Fundamental Research, Risk Assessment & Peer Comparison
           </motion.p>
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.4, duration: 0.5 }}
+            className="flex flex-wrap gap-2 mt-3"
+          >
+            {['Company Research', 'Technical Analysis', 'Fundamental Analysis', 'Risk Assessment', 'Peer Comparison'].map((feature, index) => (
+              <span
+                key={index}
+                className="px-3 py-1 bg-gray-800/50 border border-gray-700 rounded-full text-xs text-cyan-400"
+              >
+                {feature}
+              </span>
+            ))}
+          </motion.div>
         </header>
 
         {/* Stock Input */}
@@ -173,10 +218,61 @@ export default function App() {
             className="mt-8 space-y-12"
           >
             <AIVisualization />
-            <ExecutiveSummary data={stockData} />
-            <KeyMetrics data={stockData} />
-            <RiskAssessment data={stockData} />
-            <FutureOutlook data={stockData} />
+            
+            {/* Enhanced Analysis Components */}
+            {stockData.enhanced_analysis && (
+              <>
+                <CompanyProfile data={stockData} />
+                <KeyInvestmentPoints data={stockData} />
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                  <TechnicalAnalysis data={stockData} />
+                  <div className="space-y-8">
+                    <ExecutiveSummary data={stockData} />
+                    <KeyMetrics data={stockData} />
+                  </div>
+                </div>
+                
+                {/* Interactive Charts Section */}
+                <div className="space-y-6">
+                  <h2 className="text-2xl font-bold text-cyan-400 mb-4">Interactive Charts & Technical Analysis</h2>
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <h3 className="text-lg font-semibold text-white">Price Chart with Moving Averages</h3>
+                      <StockChart data={stockData} type="price" />
+                    </div>
+                    <div className="space-y-4">
+                      <h3 className="text-lg font-semibold text-white">Trading Volume</h3>
+                      <StockChart data={stockData} type="volume" />
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <h3 className="text-lg font-semibold text-white">RSI Indicator</h3>
+                      <StockChart data={stockData} type="rsi" />
+                    </div>
+                    <div className="space-y-4">
+                      <h3 className="text-lg font-semibold text-white">MACD</h3>
+                      <StockChart data={stockData} type="macd" />
+                    </div>
+                  </div>
+                </div>
+                
+                <PeerComparison data={stockData} />
+                <RiskAssessment data={stockData} />
+                <FutureOutlook data={stockData} />
+                <ComprehensiveReport data={stockData} />
+              </>
+            )}
+            
+            {/* Fallback to Original Components */}
+            {!stockData.enhanced_analysis && (
+              <>
+                <ExecutiveSummary data={stockData} />
+                <KeyMetrics data={stockData} />
+                <RiskAssessment data={stockData} />
+                <FutureOutlook data={stockData} />
+              </>
+            )}
           </motion.div>
         )}
 

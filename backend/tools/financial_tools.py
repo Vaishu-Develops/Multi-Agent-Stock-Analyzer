@@ -16,14 +16,67 @@ class YFinanceStockTool(BaseTool):
 
     def _run(self, symbol: str) -> str:
         try:
-            stock = yf.Ticker(symbol)
-            info = stock.info
-            hist = stock.history(period="3y")
+            print(f"💰 Fetching real-time financial data for {symbol}...")
+            print(f"⏱️ Fetching data with timeout handling...")
             
-            if hist.empty:
-                raise ValueError("No historical data found")
+            # Use threading timeout for Windows compatibility
+            import threading
+            import time
+            
+            result = {}
+            exception_holder = {}
+            
+            def fetch_data():
+                try:
+                    stock = yf.Ticker(symbol)
+                    info = stock.info
+                    hist = stock.history(period="3y")
+                    
+                    if hist.empty:
+                        raise ValueError(f"No historical data found for {symbol}")
+                    
+                    # Validate we got real data
+                    if not info or len(info) < 5:
+                        raise ValueError(f"Insufficient financial data for {symbol}")
+                    
+                    result['stock'] = stock
+                    result['info'] = info
+                    result['hist'] = hist
+                    print(f"✅ Successfully fetched financial data for {symbol}")
+                    
+                except Exception as e:
+                    exception_holder['error'] = e
+            
+            # Run with timeout
+            thread = threading.Thread(target=fetch_data)
+            thread.start()
+            thread.join(timeout=90)  # 90 second timeout
+            
+            if thread.is_alive():
+                print(f"❌ Timeout fetching data for {symbol}")
+                raise Exception(f"Timeout fetching financial data for {symbol}")
+            
+            if 'error' in exception_holder:
+                raise exception_holder['error']
+            
+            if 'stock' not in result:
+                raise Exception(f"Failed to fetch data for {symbol}")
+            
+            stock = result['stock']
+            info = result['info']
+            hist = result['hist']
             
             latest_data = hist.iloc[-1]
+            previous_data = hist.iloc[-2] if len(hist) > 1 else hist.iloc[-1]
+            
+            # Calculate price change percentage
+            price_change_percent = 0.0
+            try:
+                if len(hist) > 1:
+                    price_change = latest_data["Close"] - previous_data["Close"]
+                    price_change_percent = (price_change / previous_data["Close"]) * 100
+            except:
+                price_change_percent = 0.0
             
             response = {
                 "company": info.get("longName", "N/A"),
@@ -33,8 +86,10 @@ class YFinanceStockTool(BaseTool):
                 "52_week_low": info.get("fiftyTwoWeekLow", "N/A"),
                 "market_cap": info.get("marketCap", "N/A"),
                 "pe_ratio": info.get("trailingPE", "N/A"),
+                "price_change_percent": round(price_change_percent, 2),
                 "rating": info.get("recommendationKey", "N/A")
             }
             return json.dumps(response, indent=2)
         except Exception as e:
-            return f"Error: {str(e)}"
+            print(f"❌ Financial tool error for {symbol}: {str(e)}")
+            raise Exception(f"Real-time financial analysis failed: {str(e)}")
